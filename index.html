@@ -564,7 +564,7 @@
     if (e.key === 'Escape') { buscar.value = ''; aplicar(); }
     if (e.key === 'Enter' && buscar.value.trim()) {
       const a = document.querySelector('.guias li:not([hidden]) a.guia');
-      if (a) { contar(a); location.href = a.href; }
+      if (a) location.href = a.href;
     }
   });
   chips.forEach(c => c.addEventListener('click', () => {
@@ -587,17 +587,6 @@
     });
   }
   revelar();
-
-  // Estadísticas (GoatCounter, sin cookies): cuenta qué guía se abre y cuánta gente quiere sumar la suya
-  function evento(path, title) {
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true });
-  }
-  function contar(a) {
-    const nombre = a.querySelector('.verbo').textContent.trim();
-    evento('guia/' + nombre, 'Guía: ' + nombre);
-  }
-  document.querySelectorAll('a.guia').forEach(a => a.addEventListener('click', () => contar(a)));
-  document.querySelectorAll('a[href*="#sumar-una-gu"]').forEach(a => a.addEventListener('click', () => evento('sumar-guia', 'Sumá tu guía')));
 
   // Modo claro u oscuro: el botón cambia al opuesto del que se ve y lo recuerda en este navegador
   const raiz = document.documentElement;
